@@ -1,0 +1,4 @@
+driver_name,destination,date,time_slot,seats,fare
+Ramesh,Delhi Airport,2026-12-30,Morning,4,2400
+Suresh,Jaipur,2026-12-31,Evening,3,3000
+Bad Driver,Jaipur,2026-12-31,Evening,9,3000
