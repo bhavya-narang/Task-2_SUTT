@@ -1,3 +1,5 @@
+from django.core.validators import MinValueValidator
+from django.utils import timezone
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
@@ -14,7 +16,7 @@ class Destination(models.Model):
 class Cab(models.Model):
     driver_name = models.CharField(max_length=100)
     destination = models.ForeignKey(Destination, on_delete=models.PROTECT)
-    date = models.DateField()
+    date = models.DateField(validators=[MinValueValidator(timezone.localdate)])
     time_slot = models.CharField(max_length=20)
     seats = models.PositiveIntegerField()
     fare = models.DecimalField(max_digits=8, decimal_places=2)
@@ -23,7 +25,7 @@ class Cab(models.Model):
 class RideRequest(models.Model):
     student = models.ForeignKey(User, on_delete=models.CASCADE)
     destination = models.ForeignKey(Destination, on_delete=models.PROTECT)
-    date = models.DateField()
+    date = models.DateField(validators=[MinValueValidator(timezone.localdate)])
     time_slot = models.CharField(max_length=20)
     status =  models.CharField(max_length=20, default="waiting")
     request_time = models.DateTimeField(auto_now_add=True)
