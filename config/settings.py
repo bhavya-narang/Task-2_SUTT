@@ -151,3 +151,5 @@ SOCIALACCOUNT_PROVIDERS = {
         "SCOPE": ["profile", "email"],
     }
 }
+
+SOCIALACCOUNT_ADAPTER = "rides.adapters.BitsOnlyAdapter"
