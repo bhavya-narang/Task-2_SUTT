@@ -10,6 +10,6 @@ class BitsOnlyAdapter(DefaultSocialAccountAdapter):
             raise ImmediateHttpResponse(HttpResponseForbidden("BITS accounts only"))
     def save_user(self, request, sociallogin, form=None):
         user = super().save_user(request, sociallogin, form)
-        user.joining_year = int(user.email[1:4])
+        user.joining_year = int(user.email[1:5])
         user.save()
         return user
